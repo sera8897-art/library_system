@@ -60,7 +60,7 @@ class Book(LibraryItem):
         return f" book : '{self._title}' by {self._author} [{self.status}]"
         
     def __str__(self):
-        return self.get_details
+        return self.get_details()
 
     def borrow_book(self):
         if not self._is_borrowed:
@@ -132,7 +132,7 @@ class Library:
     def menu_list():
         print("\n == Library Menu == ")
         print("1. Add Book")
-        print("2. Remov Book")
+        print("2. Remove Book")
         print("3. Find Book")
         print("4. Show Catalog")
         print("5. Exit")
