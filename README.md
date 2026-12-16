@@ -8,14 +8,15 @@ It models books, specialized scientific books, and library catalog operations wi
 2) Single Inheritance: ScienceBook inherits from the base Book class using super().__init__() and adds a subject attribute.
 3) Class Attributes & Methods: Tracks total created book instances via Book.total_books and Book.get_total_books().
 4) Library Operations: Add, remove, search, borrow, and return books through the Library class.
+5) Abstraction & polymorphism: Library (ABC) defines the base interface and get_details(), while ScienceBook ovverrides get_details() and __str__, and print_item_info() demonstrates.
    
 ===== Project Structure =====
 library_system.py: Core classes (Book, ScienticBook, and Library).
-main.py: Entry point demonstrating object creation, inheritance, and library operations.
+main.py: Entry point demonstrating object creation, inheritance, property access/updates and CLI library operations.
 
 ===== Team Members & Branches =====
-Tayba (Tayba branch): Implemented the Library class, single inheritance (ScienceBook), and object instantiation/execution in main.py.
-Mohammed (mohammed branch): Implemented the base Book class, encapsulation, and @property/@setter validation.
-
+1) Tayba (Tayba branch)
+2) Mohammed (mohammed branch)
+   
 ===== How to Run =====
 python main.py
