@@ -92,6 +92,7 @@ class ScienceBook(Book):
             self._subject = new_subject
             return True
         return False
+    
 # Method overriding 
     def get_details(self):
         return(
@@ -179,4 +180,5 @@ class Library:
             "2. Return books on time.\n"
             "3. No food or drinks near books."
         )
+
     
