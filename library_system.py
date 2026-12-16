@@ -1,26 +1,40 @@
-class Book:
-    """A class to represent a book."""
-    total_books = 0
+from abc import ABC , abstractmethod
 
-    def __init__(self, title, author):
+class LibraryItem(ABC):
+    """ Abstract base class for libaray items. """
+
+    def __init__(self,title):
         self._title = title
-        self._author = author
-        self._is_borrowed = False
-        Book.total_books += 1
 
-    # getter and setter for title 
     @property
     def title(self):
         return self._title
+
+    @abstractmethod
+    def get_details(self):
+        pass
+        
+class Book(LibraryItem):
+    """A class to represent a book."""
+    total_books = 0
+
+    @classmethod
+    def get_total_books(cls):
+        return cls.total_books
     
-    @title.setter
+    def __init__(self,title,author):
+        super().__init__(title)
+        self._author = author
+        self._is_borrowed = False
+        Book.total_books += 1
+ 
+    @LibraryItem.title.setter
     def title(self, new_title):
         if isinstance(new_title, str) and bool(new_title.strip()):
             self._title = new_title
             return True
         return False
     
-    # getter and setter for author
     @property
     def author(self):
         return self._author
@@ -42,12 +56,11 @@ class Book:
     def status(self):
         return "Borrowed" if self._is_borrowed else "Available"
 
-    @classmethod
-    def get_total_books(cls):
-        return cls.total_books
-
+    def get_details(self):
+        return f" book : '{self._title}' by {self._author} [{self.status}]"
+        
     def __str__(self):
-        return f"Book: '{self._title}' by {self._author} [Status: {self.status}]"
+        return self.get_details
 
     def borrow_book(self):
         if not self._is_borrowed:
@@ -79,12 +92,23 @@ class ScienceBook(Book):
             self._subject = new_subject
             return True
         return False
-
+# Method overriding 
+    def get_details(self):
+        return(
+            f" Science Book : '{self.title}' by {self.author}"
+            f" | Subject : {self.subject} [{self.status}]"
+        )
+    
     def __str__(self):
-        return f"Science Book: '{self.title}' by {self.author} [Subject: {self.subject}] [Status: {self.status}]"
+        return self.get_details()
+
+def print_item_info(item):
+    """ polymorphic helper function using duck typing."""
+    print(item.get_details())
 
 class Library: 
     """A class to represent the library system containing a collection of books."""
+    """Library system demonstatin has-a relationship (aggregation/composition) with books."""
 
     def __init__(self, name):
         self._name = name
@@ -103,6 +127,15 @@ class Library:
     @property
     def books_list(self):
         return self._books_list
+
+    @staticmethod
+    def menu_list():
+        print("\n == Library Menu == ")
+        print("1. Add Book")
+        print("2. Remov Book")
+        print("3. Find Book")
+        print("4. Show Catalog")
+        print("5. Exit")
 
     def add_book(self, book_obj):
         """Method to add a book to the library catalog."""
@@ -132,7 +165,7 @@ class Library:
             print("The library is currently empty.")
         else:
             for book in self._books_list:
-                print(book)
+                print_item_info(book) #Duck typing
 
     def __str__(self):
         return f"Library: {self._name} with {len(self._books_list)} books."
@@ -140,5 +173,10 @@ class Library:
     @staticmethod
     def library_rules():
         """Static method to display the library rules."""
-        return "Library Rules:\n 1. Handle books with care.\n 2. Return books on time.\n 3. No food or drinks near books."
-
+        return(
+            "Library Rules:\n"
+            "1. Handle books with care.\n"
+            "2. Return books on time.\n"
+            "3. No food or drinks near books."
+        )
+    
