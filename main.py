@@ -20,19 +20,19 @@ if __name__ == "__main__":
     book2 = Book("Python Crash Course", "Eric Matthes")
     book3 = ScienceBook("A Brief History of Time", "Stephen Hawking", "Physics")
 
-# 1. LibraryItem: title (getter & setter)
+# # 1. LibraryItem: title (getter & setter)
     # print("Title:", book1.title)
     # book1.title = "Gatsby Updated"
     # print("Updated Title:", book1.title)
 
-# 2. Book: author (getter & setter), is_borrowed, status
+# # 2. Book: author (getter & setter), is_borrowed, status
     # print("Author:", book1.author)
     # book1.author = "Fitzgerald"
     # print("Updated Author:", book1.author)
     # print("Is Borrowed:", book1.is_borrowed)
     # print("Status:", book1.status)
 
-# 3. ScienceBook: subject (getter & setter)
+# # 3. ScienceBook: subject (getter & setter)
     # print("Subject:", book3.subject)
     # book3.subject = "Astrophysics"
     # print("Updated Subject:", book3.subject)
